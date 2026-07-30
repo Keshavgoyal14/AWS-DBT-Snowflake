@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fact
+    description: Booking-level reporting mart for analytics and Power BI consumption.
+    columns:
+      - name: booking_id
+        tests:
+          - not_null
+          - unique
+      - name: listing_id
+        tests:
+          - not_null
+      - name: host_id
+        tests:
+          - not_null
+      - name: total_amount
+      - name: service_fee
+      - name: cleaning_fee
+      - name: accommodates
+      - name: bedrooms
+      - name: bathrooms
+      - name: price_per_night
+      - name: response_rate
+
+  - name: obt
+    description: Wide gold-layer table for detailed analysis and drill-through reporting.
+
+exposures:
+  - name: power_bi_airbnb_dashboard
+    type: dashboard
+    maturity: medium
+    url: https://app.powerbi.com/
+    owner:
+      name: analytics
+      email: analytics@example.com
+    description: Power BI dashboard built from the AIRBNB.GOLD reporting layer.
+    depends_on:
+      - ref('fact')
+      - ref('obt')
